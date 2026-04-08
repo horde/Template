@@ -1,5 +1,4 @@
 {
-    "minimum-stability": "dev",
     "name": "horde/template",
     "description": "Template library (deprecated)",
     "type": "library",
@@ -17,23 +16,19 @@
             "role": "lead"
         }
     ],
-    "time": "2022-11-04",
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://horde-satis.maintaina.com"
-        }
-    ],
+    "time": "2026-04-08",
+    "repositories": [],
     "require": {
         "php": "^7.4 || ^8"
     },
     "require-dev": {},
-    "suggest": {
-        "horde/test": "^3 || dev-FRAMEWORK_6_0"
-    },
+    "suggest": {},
     "autoload": {
         "psr-0": {
             "Horde_Template": "lib/"
+        },
+        "psr-4": {
+            "Horde\\Template\\": "src/"
         }
     },
     "autoload-dev": {
@@ -42,8 +37,11 @@
         }
     },
     "config": {
-        "allow-plugins": {
-            "horde/horde-installer-plugin": true
+        "allow-plugins": {}
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-FRAMEWORK_6_0": "3.x-dev"
         }
     }
 }

@@ -4,7 +4,7 @@ name: Template
 full: Template library (deprecated)
 description: >-
   Horde Template system. Adapted from bTemplate, by Brian Lozier
-  <brian@massassi.net>.
+  <brian@massassi.net>. Consider using horde/view instead.
 list: dev
 type: library
 homepage: https://www.horde.org/libraries/Horde_Template
@@ -22,10 +22,10 @@ authors:
     active: false
     role: lead
 version:
-  release: 3.0.0alpha5
+  release: 3.0.0-beta1
   api: 3.0.0alpha1
 state:
-  release: alpha
+  release: beta
   api: alpha
 license:
   identifier: LGPL-2.1-only
@@ -33,6 +33,8 @@ license:
 dependencies:
   required:
     php: ^7.4 || ^8
-  optional:
-    composer:
-      horde/test: ^3
+keywords: []
+vendor: horde
+quality:
+  phpstan:
+    level: 5
