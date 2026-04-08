@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Horde Template system. Adapted from bTemplate by Brian Lozier
  * <brian@massassi.net>.
@@ -13,7 +14,7 @@
  *
  * Compilation code adapted from code written by Bruno Pedro <bpedro@ptm.pt>.
  *
- * Copyright 2002-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2002-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -25,7 +26,7 @@
 class Horde_Template
 {
     /** The identifier to use for memory-only templates. */
-    const TEMPLATE_STRING = '**string';
+    public const TEMPLATE_STRING = '**string';
 
     /**
      * The Horde_Cache object to use.
@@ -46,7 +47,7 @@ class Horde_Template
      *
      * @var array
      */
-    protected $_options = array();
+    protected $_options = [];
 
     /**
      * Directory that templates should be read from.
@@ -60,14 +61,14 @@ class Horde_Template
      *
      * @var array
      */
-    protected $_scalars = array();
+    protected $_scalars = [];
 
     /**
      * Loop tag values.
      *
      * @var array
      */
-    protected $_arrays = array();
+    protected $_arrays = [];
 
     /**
      * Path to template source.
@@ -88,7 +89,7 @@ class Horde_Template
      *
      * @var array
      */
-    protected $_foreachMap = array();
+    protected $_foreachMap = [];
 
     /**
      * Foreach variable incrementor.
@@ -102,7 +103,7 @@ class Horde_Template
      *
      * @var array
      */
-    protected $_pregcache = array();
+    protected $_pregcache = [];
 
     /**
      * Constructor.
@@ -114,7 +115,7 @@ class Horde_Template
      * 'logger' - (Horde_Log_Logger) A logger object.
      * </pre>
      */
-    public function __construct($params = array())
+    public function __construct($params = [])
     {
         if (isset($params['basepath'])) {
             $this->_basepath = $params['basepath'];
@@ -167,9 +168,8 @@ class Horde_Template
      */
     public function getOption($option)
     {
-        return isset($this->_options[$option])
-            ? $this->_options[$option]
-            : null;
+        return $this->_options[$option]
+            ?? null;
     }
 
     /**
@@ -228,11 +228,11 @@ class Horde_Template
         }
 
         /* First, check for a cached compiled version. */
-        $parts = array(
+        $parts = [
             'horde_template',
             filemtime($file),
-            $file
-        );
+            $file,
+        ];
         if ($this->getOption('gettext')) {
             $parts[] = setlocale(LC_ALL, 0);
         }
@@ -323,7 +323,7 @@ class Horde_Template
     protected function _parseGettext()
     {
         if (preg_match_all("/<gettext>(.+?)<\/gettext>/s", $this->_template, $matches, PREG_SET_ORDER)) {
-            $replace = array();
+            $replace = [];
             foreach ($matches as $val) {
                 // eval gettext independently so we can embed tempate tags
                 $code = 'echo _(\'' . str_replace("'", "\\'", $val[1]) . '\');';
@@ -343,7 +343,7 @@ class Horde_Template
      */
     protected function _parseIf($key = null)
     {
-        $replace = array();
+        $replace = [];
 
         foreach ($this->_doSearch('if', $key) as $val) {
             $replace[$val[0]] = '<?php if (!empty(' . $this->_generatePHPVar('scalars', $val[1]) . ') || !empty(' . $this->_generatePHPVar('arrays', $val[1]) . ')): ?>';
@@ -366,7 +366,7 @@ class Horde_Template
      */
     protected function _parseLoop($key = null)
     {
-        $replace = array();
+        $replace = [];
 
         foreach ($this->_doSearch('loop', $key) as $val) {
             $divider = null;
@@ -383,12 +383,12 @@ class Horde_Template
             $varId = $this->_foreachMap[$val[1]];
             $var = $this->_generatePHPVar('arrays', $val[1]);
 
-            $replace[$val[0]] = '<?php ' .
-                (($divider) ? '$i' . $varId . ' = count(' . $var . '); ' : '') .
-                'foreach (' . $this->_generatePHPVar('arrays', $val[1]) . ' as $k' . $varId . ' => $v' . $varId . '): ?>';
-            $replace[$val[2]] = '<?php ' .
-                (($divider) ? 'if (--$i' . $varId . ' != 0) { echo \'' . $divider . '\'; }; ' : '') .
-                'endforeach; ?>';
+            $replace[$val[0]] = '<?php '
+                . (($divider) ? '$i' . $varId . ' = count(' . $var . '); ' : '')
+                . 'foreach (' . $this->_generatePHPVar('arrays', $val[1]) . ' as $k' . $varId . ' => $v' . $varId . '): ?>';
+            $replace[$val[2]] = '<?php '
+                . (($divider) ? 'if (--$i' . $varId . ' != 0) { echo \'' . $divider . '\'; }; ' : '')
+                . 'endforeach; ?>';
 
             // Parse ifs.
             $this->_parseIf($val[1]);
@@ -410,7 +410,7 @@ class Horde_Template
      */
     protected function _parseTags($key = null)
     {
-        $replace = array();
+        $replace = [];
 
         foreach ($this->_doSearch('tag', $key, true) as $val) {
             $replace_text = '<?php ';
@@ -430,7 +430,7 @@ class Horde_Template
      */
     protected function _parseAssociativeTags()
     {
-        $replace = array();
+        $replace = [];
 
         foreach ($this->_pregcache['tag'] as $key => $val) {
             $parts = explode('.', $val[1]);
@@ -454,13 +454,13 @@ class Horde_Template
 
         if ($a_count == 1) {
             switch ($tag) {
-            case 'arrays':
-                $out = '$this->_arrays';
-                break;
+                case 'arrays':
+                    $out = '$this->_arrays';
+                    break;
 
-            case 'scalars':
-                $out = '$this->_scalars';
-                break;
+                case 'scalars':
+                    $out = '$this->_scalars';
+                    break;
             }
         } else {
             $out = '$v' . $this->_foreachMap[implode('.', array_slice($a, 0, -1))];
@@ -474,13 +474,13 @@ class Horde_Template
      */
     protected function _doSearch($tag, $key, $noclose = false)
     {
-        $out = array();
+        $out = [];
         $level = (is_null($key)) ? 0 : substr_count($key, '.') + 1;
 
         if (!isset($this->_pregcache[$key])) {
-            $regex = ($noclose) ?
-                "/<" . $tag . ":(.+?)\s\/>/" :
-                "/<" . $tag . ":([^>]+)>/";
+            $regex = ($noclose)
+                ? "/<" . $tag . ":(.+?)\s\/>/"
+                : "/<" . $tag . ":([^>]+)>/";
             preg_match_all($regex, $this->_template, $this->_pregcache[$tag], PREG_SET_ORDER);
         }
 
@@ -490,8 +490,8 @@ class Horde_Template
             if (is_null($key)) {
                 $add = !$val_level;
             } else {
-                $add = (($val_level == $level) &&
-                        (strpos($val[1], $key . '.') === 0));
+                $add = (($val_level == $level)
+                        && (strpos($val[1], $key . '.') === 0));
             }
             if ($add) {
                 if (!$noclose) {
@@ -514,7 +514,7 @@ class Horde_Template
             return;
         }
 
-        $search = array();
+        $search = [];
 
         foreach (array_keys($replace) as $val) {
             $search[] = '/' . preg_quote($val, '/') . '/';
