@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Json serialization tests.
  *
@@ -8,10 +9,15 @@
  * @package    Template
  * @subpackage UnitTests
  */
+
 namespace Horde\Template;
+
 use Horde_Test_Case;
 use Horde_Template;
 
+/**
+ * @coversNothing
+ */
 class TemplateTest extends Horde_Test_Case
 {
     // Associative Array Test
@@ -19,7 +25,7 @@ class TemplateTest extends Horde_Test_Case
     {
         $template = new Horde_Template();
 
-        $template->set('foo', array('one' => 'one', 'two' => 2));
+        $template->set('foo', ['one' => 'one', 'two' => 2]);
 
         $this->assertEquals(
             'one 2 ',
@@ -32,8 +38,8 @@ class TemplateTest extends Horde_Test_Case
     {
         $template = new Horde_Template();
 
-        $template->set('foo', array('one', 'two', 'three'), true);
-        $template->set('bar', array(), true);
+        $template->set('foo', ['one', 'two', 'three'], true);
+        $template->set('bar', [], true);
 
         $this->assertEquals(
             "one two three \nelse",
@@ -46,8 +52,8 @@ class TemplateTest extends Horde_Test_Case
     {
         $template = new Horde_Template();
 
-        $template->set('string', array('one', 'two', 'three'));
-        $template->set('int', array(1, 2, 3));
+        $template->set('string', ['one', 'two', 'three']);
+        $template->set('int', [1, 2, 3]);
 
         $this->assertEquals(
             "one two three \n1 2 3 ",
@@ -60,7 +66,7 @@ class TemplateTest extends Horde_Test_Case
     {
         $template = new Horde_Template();
 
-        $template->set('a', array('a', 'b', 'c', 'd'));
+        $template->set('a', ['a', 'b', 'c', 'd']);
 
         $this->assertEquals(
             'a,b,c,d',
@@ -88,9 +94,9 @@ class TemplateTest extends Horde_Test_Case
     {
         $template = new Horde_Template();
 
-        $s = array('one', 'two', 'three');
-        $i = array(1, 2, 3);
-        $a = array('one' => 'one', 'two' => 2);
+        $s = ['one', 'two', 'three'];
+        $i = [1, 2, 3];
+        $a = ['one' => 'one', 'two' => 2];
 
         $template->set('s', $s);
         $template->set('i', $i);
