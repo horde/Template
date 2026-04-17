@@ -234,7 +234,7 @@ class Horde_Template
             $file,
         ];
         if ($this->getOption('gettext')) {
-            $parts[] = setlocale(LC_ALL, 0);
+            $parts[] = setlocale(LC_ALL, '0');
         }
         $cacheid = implode('|', $parts);
 
