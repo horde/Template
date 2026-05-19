@@ -72,6 +72,17 @@
     no errors, added ci.yml
     no errors left
     Development mode for Template-3.0.0alpha5
+3.0.0-RC1:
+  api: 3.0.0-RC1
+  state:
+    release: RC
+    api: RC
+  date: 2026-05-19
+  license:
+    identifier: LGPL-2.1-only
+    uri: https://spdx.org/licenses/LGPL-2.1-only.html
+  notes: |-
+    fix: This is fatal in php 8.5
 2.0.3:
   api: 1.0.0
   state:
