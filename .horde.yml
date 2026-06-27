@@ -9,14 +9,12 @@ list: dev
 type: library
 homepage: https://www.horde.org/libraries/Horde_Template
 authors:
-  -
-    name: Chuck Hagenbuch
+  - name: Chuck Hagenbuch
     user: chuck
     email: chuck@horde.org
     active: false
     role: lead
-  -
-    name: Michael Slusarz
+  - name: Michael Slusarz
     user: slusarz
     email: slusarz@horde.org
     active: false
@@ -38,3 +36,13 @@ vendor: horde
 quality:
   phpstan:
     level: 5
+ci-platform:
+  '8.0': not resolvable
+  '8.1': not resolvable
+  '8.2': not resolvable
+  '8.3': not resolvable
+  '8.4': not resolvable
+  '8.5': not resolvable
+  '8.6': not resolvable
+ci-platform-flags:
+  needs_installer_plugin: false
